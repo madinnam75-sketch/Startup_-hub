@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Startup Hub — Markazi Osiyo startap ekotizimi</title>
+<meta name="description" content="Startup Hub — startaplar, tanlovlar, grantlar, investorlar va hamkorlarni birlashtiruvchi xalqaro platforma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1526;
+  --navy:#12213B;
+  --navy-2:#193256;
+  --teal:#1FA3B0;
+  --teal-2:#2AC2C9;
+  --gold:#D6A83B;
+  --terracotta:#C7643A;
+  --cream:#F7F3EA;
+  --cream-2:#EFE8D8;
+  --line:rgba(16,24,43,0.10);
+  --glass:rgba(255,255,255,0.55);
+  --glass-dark:rgba(18,33,59,0.55);
+  --radius:18px;
+  --shadow:0 20px 60px -20px rgba(14,21,38,0.35);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{font-family:'Fraunces',serif; letter-spacing:-0.01em;}
+.mono{font-family:'JetBrains Mono',monospace;}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+::selection{background:var(--gold); color:var(--navy);}
+:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+/* ---------- pattern ---------- */
+.girih-bg{
+  position:absolute; inset:0; opacity:0.08; pointer-events:none;
+  background-image:
+    linear-gradient(30deg, var(--teal) 12%, transparent 12.5%, transparent 87%, var(--teal) 87.5%, var(--teal)),
+    linear-gradient(150deg, var(--teal) 12%, transparent 12.5%, transparent 87%, var(--teal) 87.5%, var(--teal)),
+    linear-gradient(30deg, var(--teal) 12%, transparent 12.5%, transparent 87%, var(--teal) 87.5%, var(--teal)),
+    linear-gradient(150deg, var(--teal) 12%, transparent 12.5%, transparent 87%, var(--teal) 87.5%, var(--teal)),
+    linear-gradient(60deg, var(--gold) 25%, transparent 25.5%, transparent 75%, var(--gold) 75%, var(--gold)),
+    linear-gradient(60deg, var(--gold) 25%, transparent 25.5%, transparent 75%, var(--gold) 75%, var(--gold));
+  background-size:56px 98px;
+  background-position:0 0, 0 0, 28px 49px, 28px 49px, 0 0, 28px 49px;
+  animation:driftPattern 60s linear infinite;
+}
+@keyframes driftPattern{ from{background-position:0 0,0 0,28px 49px,28px 49px,0 0,28px 49px;} to{background-position:560px 0,560px 0,588px 49px,588px 49px,560px 0,588px 49px;} }
+
+.divider-tile{ height:10px; width:100%;
+  background-image:linear-gradient(45deg, var(--teal) 25%, transparent 25.5%, transparent 75%, var(--teal) 75%),
+    linear-gradient(45deg, var(--teal) 25%, transparent 25.5%, transparent 75%, var(--teal) 75%);
+  background-size:14px 14px; background-position:0 0, 7px 7px; opacity:0.5;
+}
+
+/* ---------- glass ---------- */
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid rgba(255,255,255,0.6);
+  box-shadow:var(--shadow);
+}
+.glass-dark{
+  background:var(--glass-dark);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid rgba(255,255,255,0.12);
+}
+.card{
+  background:rgba(255,255,255,0.72);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s;
+}
+.card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+
+/* ---------- layout helpers ---------- */
+.wrap{ max-width:1220px; margin:0 auto; padding:0 24px; }
+.section{ padding:96px 0; position:relative; }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--teal); font-weight:600; margin-bottom:16px;
+}
+.eyebrow::before{content:""; width:18px; height:1px; background:var(--teal);}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:14px 28px; border-radius:100px; font-weight:700; font-size:15px;
+  cursor:pointer; border:none; transition:transform .25s, box-shadow .25s, background .25s;
+  white-space:nowrap;
+}
+.btn-primary{ background:var(--navy); color:var(--cream); }
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 28px -8px rgba(18,33,59,0.5); }
+.btn-gold{ background:var(--gold); color:var(--navy); }
+.btn-gold:hover{ transform:translateY(-2px); box-shadow:0 12px 28px -8px rgba(214,168,59,0.6); }
+.btn-outline{ background:transparent; border:1.5px solid var(--navy); color:var(--navy); }
+.btn-outline:hover{ background:var(--navy); color:var(--cream); }
+.btn-ghost-light{ background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.3);}
+.btn-ghost-light:hover{ background:rgba(255,255,255,0.22); }
+.tag{
+  display:inline-block; padding:5px 12px; border-radius:100px; font-size:12px; font-weight:600;
+  background:rgba(31,163,176,0.12); color:var(--teal); border:1px solid rgba(31,163,176,0.25);
+}
+.badge-status{ padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;}
+.badge-open{ background:rgba(31,163,176,.15); color:var(--teal);}
+.badge-soon{ background:rgba(214,168,59,.18); color:#9c7a1f;}
+.badge-closed{ background:rgba(199,100,58,.15); color:var(--terracotta);}
+
+.reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ---------- navbar ---------- */
+#navbar{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  transition:background .3s, box-shadow .3s, padding .3s;
+  padding:18px 0;
+}
+#navbar.scrolled{ background:rgba(247,243,234,0.85); backdrop-filter:blur(14px); box-shadow:0 6px 24px rgba(14,21,38,0.06); padding:10px 0;}
+.navwrap{ max-width:1300px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+.logo{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; font-family:'Fraunces',serif;}
+.logo-mark{ width:34px; height:34px; border-radius:9px; background:conic-gradient(from 45deg, var(--teal), var(--gold), var(--terracotta), var(--teal)); position:relative;}
+.logo-mark::after{content:""; position:absolute; inset:6px; background:var(--cream); border-radius:5px;}
+.navlinks{ display:flex; align-items:center; gap:26px; font-size:14.5px; font-weight:600;}
+.navlinks a{ position:relative; padding:4px 0; opacity:0.82; transition:opacity .2s;}
+.navlinks a:hover{ opacity:1;}
+.navlinks a.active{ opacity:1; color:var(--teal);}
+.navlinks a.active::after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:2px; background:var(--teal); border-radius:2px;}
+.navctas{ display:flex; align-items:center; gap:12px; }
+select#langSwitch{
+  font-family:'JetBrains Mono',monospace; font-weight:600; font-size:12.5px;
+  padding:8px 10px; border-radius:9px; border:1px solid var(--line); background:#fff; cursor:pointer;
+}
+#mobileToggle{ display:none; }
+@media (max-width:1080px){
+  .navlinks{ position:fixed; top:70px; left:16px; right:16px; flex-direction:column; align-items:flex-start;
+    background:var(--cream); border-radius:16px; padding:20px; box-shadow:var(--shadow); border:1px solid var(--line);
+    max-height:0; overflow:hidden; transition:max-height .35s ease, padding .35s; }
+  .navlinks.open{ max-height:640px; padding:20px;}
+  #mobileToggle{ display:flex; background:none; border:none; cursor:pointer; }
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; min-height:100vh; display:flex; align-items:center;
+  background:radial-gradient(ellipse at 20% -10%, rgba(31,163,176,0.16), transparent 55%),
+             radial-gradient(ellipse at 90% 10%, rgba(214,168,59,0.14), transparent 50%),
+             var(--cream);
+  padding-top:110px; overflow:hidden;
+}
+.hero-grid{ display:grid; grid-template-columns:1.05fr 0.85fr; gap:60px; align-items:center; }
+@media (max-width:960px){ .hero-grid{ grid-template-columns:1fr;} }
+.hero h1{ font-size:clamp(2.4rem, 5vw, 4.1rem); line-height:1.04; font-weight:600; }
+.hero h1 em{ font-style:italic; color:var(--teal); font-weight:500;}
+.hero p.lead{ font-size:18px; line-height:1.6; color:#3a4356; max-width:520px; margin:22px 0 34px; }
+.hero-ctas{ display:flex; gap:14px; flex-wrap:wrap;}
+.hero-visual{ position:relative; aspect-ratio:1/1; border-radius:28px; overflow:hidden; }
+.hero-orb{
+  position:absolute; border-radius:50%; filter:blur(2px);
+}
+.stat-strip{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:64px;}
+@media (max-width:760px){ .stat-strip{ grid-template-columns:repeat(2,1fr);} }
+.stat-strip .card{ padding:22px 18px; text-align:left; }
+.stat-num{ font-family:'Fraunces',serif; font-size:32px; font-weight:600; color:var(--navy);}
+.stat-label{ font-size:12.5px; color:#5a6377; margin-top:4px; font-weight:600;}
+
+/* section titles */
+.sec-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:44px; flex-wrap:wrap;}
+.sec-head h2{ font-size:clamp(1.7rem,3vw,2.5rem); font-weight:600;}
+.sec-head p{ color:#5a6377; margin-top:8px; max-width:520px;}
+
+/* grids */
+.grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+.grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+.grid-2{ display:grid; grid-template-columns:repeat(2,1fr); gap:26px;}
+@media (max-width:960px){ .grid-3{grid-template-columns:1fr 1fr;} .grid-4{grid-template-columns:1fr 1fr;} }
+@media (max-width:640px){ .grid-3,.grid-4,.grid-2{grid-template-columns:1fr;} }
+
+.proj-card{ padding:22px; display:flex; flex-direction:column; gap:14px; }
+.proj-thumb{ height:140px; border-radius:12px; background:linear-gradient(135deg,var(--navy),var(--teal)); position:relative; overflow:hidden;}
+.proj-thumb::after{content:""; position:absolute; inset:0; opacity:.25; background-image:radial-gradient(circle at 30% 30%, #fff 0, transparent 40%);}
+.proj-meta{ display:flex; gap:8px; flex-wrap:wrap;}
+.proj-actions{ display:flex; align-items:center; gap:16px; padding-top:10px; border-top:1px solid var(--line); font-size:13px; color:#5a6377; font-weight:600;}
+.proj-actions span{ display:flex; align-items:center; gap:5px; cursor:pointer;}
+
+.event-item{ display:grid; grid-template-columns:110px 1px 1fr; gap:24px; padding:26px 0; border-bottom:1px solid var(--line);}
+.event-date{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--teal); font-weight:700;}
+.event-line{ background:var(--line);}
+
+.testi-card{ padding:28px; }
+.testi-quote{ font-family:'Fraunces',serif; font-style:italic; font-size:18px; line-height:1.55; color:var(--navy);}
+.avatar{ width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--gold),var(--terracotta)); }
+
+/* footer */
+footer{ background:var(--navy); color:#e7e9f0; padding:76px 0 28px; position:relative; overflow:hidden;}
+.foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.12);}
+@media (max-width:800px){ .foot-grid{ grid-template-columns:1fr 1fr;} }
+footer h4{ font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--teal-2); margin-bottom:16px; font-family:'Manrope';font-weight:700;}
+footer ul{ list-style:none; display:flex; flex-direction:column; gap:10px; font-size:14.5px; color:#c6cbdc;}
+footer ul a:hover{ color:#fff; }
+.social-row{ display:flex; gap:12px; margin-top:16px;}
+.social-row a{ width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); transition:.2s;}
+.social-row a:hover{ background:var(--teal); }
+.foot-bottom{ padding-top:26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:13px; color:#9aa3bc;}
+
+/* page views */
+.page-view{ display:none; }
+.page-view.active{ display:block; }
+
+/* inner page hero */
+.subhero{ padding:170px 0 70px; background:linear-gradient(180deg,var(--cream-2),var(--cream)); position:relative;}
+.subhero h1{ font-size:clamp(2rem,4vw,3.2rem); font-weight:600;}
+.crumb{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--teal); text-transform:uppercase; letter-spacing:.08em; margin-bottom:14px;}
+
+/* filter bar */
+.filter-bar{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:40px; align-items:center;}
+.filter-bar input, .filter-bar select{
+  padding:12px 16px; border-radius:12px; border:1px solid var(--line); background:#fff; font-family:'Manrope'; font-size:14px;
+}
+.filter-bar input{ flex:1; min-width:220px;}
+.chip{ padding:9px 16px; border-radius:100px; border:1px solid var(--line); font-size:13px; font-weight:600; cursor:pointer; background:#fff; transition:.2s;}
+.chip.active{ background:var(--navy); color:#fff; border-color:var(--navy);}
+
+/* auth */
+.auth-wrap{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:140px 20px 60px;
+  background:radial-gradient(circle at 30% 20%, rgba(31,163,176,0.16), transparent 50%), var(--cream);}
+.auth-card{ width:100%; max-width:440px; padding:40px; border-radius:22px;}
+.auth-tabs{ display:flex; gap:8px; background:rgba(18,33,59,0.06); padding:5px; border-radius:12px; margin-bottom:26px;}
+.auth-tabs button{ flex:1; padding:10px; border:none; background:transparent; border-radius:9px; font-weight:700; cursor:pointer; font-family:'Manrope';}
+.auth-tabs button.active{ background:#fff; box-shadow:0 4px 14px rgba(14,21,38,0.1);}
+.field{ margin-bottom:16px;}
+.field label{ font-size:13px; font-weight:700; display:block; margin-bottom:6px; color:#3a4356;}
+.field input, .field select{ width:100%; padding:13px 14px; border-radius:11px; border:1px solid var(--line); font-family:'Manrope'; font-size:14.5px;}
+
+/* dashboard */
+.dash-shell{ display:grid; grid-template-columns:250px 1fr; min-height:100vh;}
+@media (max-width:860px){ .dash-shell{ grid-template-columns:1fr;} .dash-side{ display:none;} }
+.dash-side{ background:var(--navy); color:#fff; padding:100px 22px 30px; position:sticky; top:0; height:100vh;}
+.dash-side a{ display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:10px; font-size:14.5px; font-weight:600; color:#c6cbdc; margin-bottom:4px;}
+.dash-side a.active, .dash-side a:hover{ background:rgba(255,255,255,0.08); color:#fff;}
+.dash-main{ padding:110px 30px 60px; background:var(--cream-2);}
+.dash-stat{ padding:22px; }
+.dash-table{ width:100%; border-collapse:collapse; font-size:14px;}
+.dash-table th{ text-align:left; padding:12px 14px; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:#5a6377; border-bottom:1px solid var(--line);}
+.dash-table td{ padding:14px; border-bottom:1px solid var(--line); vertical-align:middle;}
+.pill-btn{ padding:6px 14px; border-radius:100px; font-size:12.5px; font-weight:700; border:none; cursor:pointer;}
+.pill-approve{ background:rgba(31,163,176,.15); color:var(--teal);}
+.pill-reject{ background:rgba(199,100,58,.15); color:var(--terracotta);}
+
+@media (max-width:960px){ .grid-2{grid-template-columns:1fr;} .hero-visual{ display:none;} }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav id="navbar">
+  <div class="navwrap">
+    <a href="#" class="logo" onclick="goPage('home');return false;"><span class="logo-mark"></span> Startup Hub</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#" data-page="home" onclick="goPage('home');return false;" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="#" data-page="about" onclick="goPage('about');return false;" data-i18n="nav_about">Biz haqimizda</a>
+      <a href="#" data-page="projects" onclick="goPage('projects');return false;" data-i18n="nav_projects">Startaplar</a>
+      <a href="#" data-page="competitions" onclick="goPage('competitions');return false;" data-i18n="nav_competitions">Tanlovlar</a>
+      <a href="#" data-page="grants" onclick="goPage('grants');return false;" data-i18n="nav_grants">Grantlar</a>
+      <a href="#" data-page="investors" onclick="goPage('investors');return false;" data-i18n="nav_investors">Investorlar</a>
+      <a href="#" data-page="partners" onclick="goPage('partners');return false;" data-i18n="nav_partners">Hamkorlar</a>
+      <a href="#" data-page="events" onclick="goPage('events');return false;" data-i18n="nav_events">Tadbirlar</a>
+      <a href="#" data-page="blog" onclick="goPage('blog');return false;" data-i18n="nav_blog">Blog</a>
+      <a href="#" data-page="contact" onclick="goPage('contact');return false;" data-i18n="nav_contact">Aloqa</a>
+    </div>
+    <div class="navctas">
+      <select id="langSwitch" onchange="setLang(this.value)">
+        <option value="uz">UZ — O'zbek</option>
+        <option value="kaa">QQ — Qaraqalpaq</option>
+        <option value="kk">KZ — Қазақ</option>
+        <option value="tr">TR — Türkçe</option>
+        <option value="en">EN — English</option>
+        <option value="ru">RU — Русский</option>
+      </select>
+      <a href="#" class="btn btn-outline" style="padding:10px 18px;" onclick="goPage('login');return false;" data-i18n="nav_login">Kirish</a>
+      <button id="mobileToggle" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<div class="page-view active" id="page-home">
+
+  <section class="hero">
+    <div class="girih-bg"></div>
+    <div class="wrap hero-grid">
+      <div class="reveal in">
+        <div class="eyebrow" data-i18n="hero_eyebrow">Markazi Osiyo startap ekotizimi</div>
+        <h1 data-i18n="hero_title">Buyuk g'oyalar <em>haqiqiy</em> biznesga aylanadigan joy</h1>
+        <p class="lead" data-i18n="hero_sub">Startup Hub — asoschilarni grantlar, investorlar, mentorlar va tanlovlar bilan bog'laydigan yagona platforma. Loyihangizni bugun ro'yxatdan o'tkazing.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-gold" onclick="goPage('projects');return false;" data-i18n="hero_cta1">Startapingizni yuboring</a>
+          <a href="#" class="btn btn-outline" onclick="goPage('projects');return false;" data-i18n="hero_cta2">Loyihalarni ko'rish</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal in" style="background:linear-gradient(155deg,var(--navy),var(--teal) 60%, var(--gold));">
+        <div class="girih-bg" style="opacity:.18;"></div>
+        <div style="position:absolute; bottom:24px; left:24px; right:24px;" class="glass-dark" >
+          <div style="padding:18px; color:#fff;">
+            <div class="mono" style="font-size:11px; opacity:.75; letter-spacing:.08em; text-transform:uppercase;" data-i18n="hero_card_label">Faol tanlov</div>
+            <div style="font-family:'Fraunces'; font-size:20px; margin-top:4px;" data-i18n="hero_card_title">Silk Road Startup Cup 2026</div>
+            <div style="font-size:13px; opacity:.8; margin-top:6px;" data-i18n="hero_card_sub">Ariza topshirish 12 kun qoldi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stat-strip">
+        <div class="card reveal in"><div class="stat-num">1,240+</div><div class="stat-label" data-i18n="stat_startups">Ro'yxatdan o'tgan startaplar</div></div>
+        <div class="card reveal in"><div class="stat-num">$4.6M</div><div class="stat-label" data-i18n="stat_grants">Taqsimlangan grantlar</div></div>
+        <div class="card reveal in"><div class="stat-num">380</div><div class="stat-label" data-i18n="stat_mentors">Mentor va ekspertlar</div></div>
+        <div class="card reveal in"><div class="stat-num">27</div><div class="stat-label" data-i18n="stat_countries">Davlatlar qamrovi</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-tile"></div>
+
+  <!-- Featured projects -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow" data-i18n="eyebrow_projects">Tanlangan loyihalar</div><h2 data-i18n="feat_title">Eng ko'zga ko'ringan startaplar</h2></div>
+        <a href="#" class="btn btn-outline" onclick="goPage('projects');return false;" data-i18n="view_all">Barchasini ko'rish →</a>
+      </div>
+      <div class="grid-3" id="homeProjects"></div>
+    </div>
+  </section>
+
+  <!-- Competitions -->
+  <section class="section" style="background:var(--cream-2);">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow" data-i18n="eyebrow_comp">Yaqinlashib kelayotgan</div><h2 data-i18n="comp_title">So'nggi tanlovlar</h2></div>
+        <a href="#" class="btn btn-outline" onclick="goPage('competitions');return false;" data-i18n="view_all">Barchasini ko'rish →</a>
+      </div>
+      <div class="grid-3" id="homeComps"></div>
+    </div>
+  </section>
+
+  <!-- Grants -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow" data-i18n="eyebrow_grants">Moliyalashtirish</div><h2 data-i18n="grants_title">Grant imkoniyatlari</h2></div>
+        <a href="#" class="btn btn-outline" onclick="goPage('grants');return false;" data-i18n="view_all">Barchasini ko'rish →</a>
+      </div>
+      <div class="grid-3" id="homeGrants"></div>
+    </div>
+  </section>
+
+  <!-- Success stories -->
+  <section class="section" style="background:var(--navy); color:#fff; position:relative; overflow:hidden;">
+    <div class="girih-bg" style="opacity:.06;"></div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow" data-i18n="eyebrow_success" style="color:var(--gold);">Ilhomlantiruvchi</div><h2 style="color:#fff;" data-i18n="success_title">Muvaffaqiyat hikoyalari</h2></div>
+      </div>
+      <div class="grid-2" id="homeSuccess"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow" data-i18n="eyebrow_testi">Fikrlar</div><h2 data-i18n="testi_title">Jamoamiz nima deydi</h2></div></div>
+      <div class="grid-3" id="homeTesti"></div>
+    </div>
+  </section>
+
+  <!-- Partners strip -->
+  <section class="section" style="padding-top:0; padding-bottom:70px;">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:30px;"><div><div class="eyebrow" data-i18n="eyebrow_partners_home">Ishonch bildirgan</div><h2 data-i18n="partners_home_title">Hamkorlarimiz</h2></div></div>
+      <div class="grid-4" id="homePartners"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="page-view" id="page-about">
+  <section class="subhero"><div class="girih-bg" style="opacity:.05;"></div>
+    <div class="wrap"><div class="crumb" data-i18n="crumb_about">Biz haqimizda</div>
+      <h1 data-i18n="about_h1">Markazi Osiyo tadbirkorlarini kelajak sari yetaklaymiz</h1>
+      <p style="max-width:640px; margin-top:16px; color:#3a4356; font-size:16.5px;" data-i18n="about_sub">Startup Hub 2021-yilda O'zbekistonda tashkil etilgan bo'lib, hozirda mintaqadagi eng yirik startap platformasiga aylandi.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="card" style="padding:32px;">
+        <h3 style="font-size:22px; margin-bottom:12px;" data-i18n="about_mission_h">Bizning missiyamiz</h3>
+        <p style="color:#3a4356; line-height:1.7;" data-i18n="about_mission_p">Har bir asoschiga g'oyasini kapital, bilim va aloqalar bilan ta'minlash orqali barqaror biznesga aylantirishda yordam berish.</p>
+      </div>
+      <div class="card" style="padding:32px;">
+        <h3 style="font-size:22px; margin-bottom:12px;" data-i18n="about_vision_h">Bizning qarashimiz</h3>
+        <p style="color:#3a4356; line-height:1.7;" data-i18n="about_vision_p">2030-yilga borib Markazi Osiyoda 10,000 dan ortiq startapni qo'llab-quvvatlaydigan yetakchi ekotizimga aylanish.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="background:var(--cream-2);">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow" data-i18n="eyebrow_team">Jamoa</div><h2 data-i18n="team_title">Sizni kim boshqaradi</h2></div></div>
+      <div class="grid-4" id="teamGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<div class="page-view" id="page-projects">
+  <section class="subhero"><div class="wrap"><div class="crumb" data-i18n="crumb_projects">Startaplar</div>
+    <h1 data-i18n="proj_h1">Loyihalar katalogi</h1></div></section>
+  <section class="section" style="padding-top:30px;">
+    <div class="wrap">
+      <div class="filter-bar">
+        <input type="text" data-i18n-ph="search_ph" placeholder="Loyiha nomi yoki kalit so'z bo'yicha qidirish...">
+        <select><option data-i18n="filter_category">Kategoriya</option></select>
+        <select><option data-i18n="filter_status">Holati</option></select>
+        <button class="btn btn-primary" style="padding:12px 22px;" data-i18n="btn_search">Qidirish</button>
+      </div>
+      <div class="filter-bar" id="tagChips" style="margin-bottom:44px;"></div>
+      <div class="grid-3" id="allProjects"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= COMPETITIONS ================= -->
+<div class="page-view" id="page-competitions">
+  <section class="subhero"><div class="wrap"><div class="crumb" data-i18n="crumb_comp">Tanlovlar</div>
+    <h1 data-i18n="comp_h1">Faol va yaqinlashayotgan tanlovlar</h1></div></section>
+  <section class="section" style="padding-top:20px;"><div class="wrap grid-3" id="allComps"></div></section>
+</div>
+
+<!-- ================= GRANTS ================= -->
+<div class="page-view" id="page-grants">
+  <section class="subhero"><div class="wrap"><div class="crumb" data-i18n="crumb_grants">Grantlar va moliyalashtirish</div>
+    <h1 data-i18n="grants_h1">Startapingiz uchun mablag' toping</h1></div></section>
+  <section class="section" style="padding-top:20px;"><div class="wrap grid-3" id="allGrants"></div></section>
+</div>
+
+<!-- ================= INVESTORS ================= -->
+<div class="page-view" id="page-investors">
+  <section class="subhero"><div class="wrap"><div class="crumb" data-i18n="crumb_investors">Investorlar</div>
+    <h1 data-i18n="inv_h1">Sarmoyadorlar tarmog'i</h1></div></section>
+  <section class="section" style="padding-top:20px;"><div class="wrap grid-4" id="allInvestors"></div></section>
+</div>
+
+<!-- ================= PARTNERS ================= -->
+<div class="page-view" id="page-partners">
+  <section class="subhero"><div class="wrap"><div class="crumb" data-i18n="crumb_partners">Hamkorlar</div>
+    <h1 data-i18n="partners_h1">Biz bilan hamkorlik qiluvchi tashkilotlar</h1></div></section>
+  <section class="section" style="padding-top:20px;">
+    <div class="wrap">
+      <div class="grid-4" id="allPartners" style="margin-bottom:60px;"></div>
+      <div class="card" style="padding:40px; text-align:center; background:linear-gradient(135deg,var(--navy),var(--teal)); color:#fff; border:none;">
+        <h3 style="font-size:24px; margin-bottom:10px;" data-i18n="become_partner_h">Hamkorimizga aylaning</h3>
+        <p style="opacity:.9; margin-bottom:22px;" data-i18n="become_partner_p">Startap ekotizimini rivojlantirishda birgalikda ishtirok eting.</p>
+        <a href="#" class="btn btn-gold" onclick="goPage('contact');return false;" data-i18n="become_partner_cta">Biz bilan bog'laning</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= EVENTS ================= -->
+<div class="page-view" id="page-events">
+  <section class="subhero"><div class="wrap"><div class="crumb" data-i18n="crumb_events">Tadbirlar</div>
+    <h1 data-i18n="events_h1">Uchrashuvlar, treninglar va demo kunlar</h1></div></section>
+  <section class="section" style="padding-top:10px;"><div class="wrap" id="allEvents"></div></section>
+</div>
+
+<!-- ================= BLOG ================= -->
+<div class="page-view" id="page-blog">
+  <section class="subhero"><div class="wrap"><div class="crumb" data-i18n="crumb_blog">Blog</div>
+    <h1 data-i18n="blog_h1">Yangiliklar va bilimlar markazi</h1></div></section>
+  <section class="section" style="padding-top:20px;"><div class="wrap grid-3" id="allBlog"></div></section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="page-view" id="page-contact">
+  <section class="subhero"><div class="wrap"><div class="crumb" data-i18n="crumb_contact">Aloqa</div>
+    <h1 data-i18n="contact_h1">Biz bilan bog'lanish</h1></div></section>
+  <section class="section" style="padding-top:10px;">
+    <div class="wrap grid-2">
+      <div class="card" style="padding:36px;">
+        <div class="field"><label data-i18n="form_name">To'liq ism</label><input type="text"></div>
+        <div class="field"><label data-i18n="form_email">Elektron pochta</label><input type="email"></div>
+        <div class="field"><label data-i18n="form_subject">Mavzu</label><input type="text"></div>
+        <div class="field"><label data-i18n="form_message">Xabar</label><input type="text" style="height:100px;"></div>
+        <button class="btn btn-primary" style="width:100%;" data-i18n="form_send">Xabarni yuborish</button>
+      </div>
+      <div>
+        <div class="card" style="padding:28px; margin-bottom:20px;"><strong data-i18n="contact_addr_l">Manzil</strong><p style="margin-top:6px; color:#5a6377;">Tashkent, Uzbekistan — Innovation Tower, Floor 8</p></div>
+        <div class="card" style="padding:28px; margin-bottom:20px;"><strong data-i18n="contact_email_l">Elektron pochta</strong><p style="margin-top:6px; color:#5a6377;">hello@startuphub.uz</p></div>
+        <div class="card" style="padding:28px;"><strong data-i18n="contact_phone_l">Telefon</strong><p style="margin-top:6px; color:#5a6377;">+998 71 200 00 00</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= LOGIN / REGISTER ================= -->
+<div class="page-view" id="page-login">
+  <div class="auth-wrap"><div class="girih-bg" style="opacity:.05;"></div>
+    <div class="card auth-card">
+      <div class="auth-tabs">
+        <button class="active" id="tabLoginBtn" onclick="switchAuth('login')" data-i18n="tab_login">Kirish</button>
+        <button id="tabRegBtn" onclick="switchAuth('register')" data-i18n="tab_register">Ro'yxatdan o'tish</button>
+      </div>
+      <div id="authLogin">
+        <div class="field"><label data-i18n="form_email">Elektron pochta</label><input type="email"></div>
+        <div class="field"><label data-i18n="form_password">Parol</label><input type="password"></div>
+        <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="goPage('dashboard-user');return false;" data-i18n="btn_login">Kirish</button>
+      </div>
+      <div id="authReg" style="display:none;">
+        <div class="field"><label data-i18n="form_name">To'liq ism</label><input type="text"></div>
+        <div class="field"><label data-i18n="form_email">Elektron pochta</label><input type="email"></div>
+        <div class="field"><label data-i18n="form_password">Parol</label><input type="password"></div>
+        <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="goPage('dashboard-user');return false;" data-i18n="btn_register">Ro'yxatdan o'tish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= USER DASHBOARD ================= -->
+<div class="page-view" id="page-dashboard-user">
+  <div class="dash-shell">
+    <div class="dash-side">
+      <div style="font-family:'Fraunces'; font-size:19px; margin-bottom:30px;">Startup Hub</div>
+      <a class="active" href="#" data-i18n="dash_overview">Umumiy ko'rinish</a>
+      <a href="#" data-i18n="dash_myprojects">Mening loyihalarim</a>
+      <a href="#" data-i18n="dash_bookmarks">Saqlanganlar</a>
+      <a href="#" data-i18n="dash_certs">Sertifikatlar</a>
+      <a href="#" data-i18n="dash_points">Ball va mukofotlar</a>
+      <a href="#" data-i18n="dash_premium">Premium a'zolik</a>
+      <a href="#" data-i18n="dash_notifs">Bildirishnomalar</a>
+      <a href="#" onclick="goPage('home');return false;" style="margin-top:20px; opacity:.7;" data-i18n="dash_logout">Chiqish</a>
+    </div>
+    <div class="dash-main">
+      <h1 style="font-size:26px; margin-bottom:24px;" data-i18n="dash_welcome">Xush kelibsiz, Aziz!</h1>
+      <div class="grid-4" style="margin-bottom:36px;">
+        <div class="card dash-stat"><div class="stat-num" style="font-size:26px;">3</div><div class="stat-label" data-i18n="dash_stat_projects">Faol loyihalar</div></div>
+        <div class="card dash-stat"><div class="stat-num" style="font-size:26px;">1,240</div><div class="stat-label" data-i18n="dash_stat_points">Jamlangan ballar</div></div>
+        <div class="card dash-stat"><div class="stat-num" style="font-size:26px;">4</div><div class="stat-label" data-i18n="dash_stat_certs">Sertifikatlar</div></div>
+        <div class="card dash-stat"><div class="stat-num" style="font-size:26px;">12</div><div class="stat-label" data-i18n="dash_stat_bookmarks">Saqlangan loyihalar</div></div>
+      </div>
+      <div class="card" style="padding:26px;">
+        <h3 style="margin-bottom:16px;" data-i18n="dash_recent">So'nggi faoliyat</h3>
+        <table class="dash-table">
+          <thead><tr><th data-i18n="th_project">Loyiha</th><th data-i18n="th_status">Holat</th><th data-i18n="th_date">Sana</th></tr></thead>
+          <tbody id="userActivityTbl"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADMIN DASHBOARD ================= -->
+<div class="page-view" id="page-dashboard-admin">
+  <div class="dash-shell">
+    <div class="dash-side">
+      <div style="font-family:'Fraunces'; font-size:19px; margin-bottom:30px;">Admin Panel</div>
+      <a class="active" href="#" data-i18n="dash_overview">Umumiy ko'rinish</a>
+      <a href="#" data-i18n="admin_approvals">Tasdiqlashlar</a>
+      <a href="#" data-i18n="admin_users">Foydalanuvchilar</a>
+      <a href="#" data-i18n="nav_competitions">Tanlovlar</a>
+      <a href="#" data-i18n="nav_grants">Grantlar</a>
+      <a href="#" data-i18n="admin_reports">Hisobotlar</a>
+      <a href="#" onclick="goPage('home');return false;" style="margin-top:20px; opacity:.7;" data-i18n="dash_logout">Chiqish</a>
+    </div>
+    <div class="dash-main">
+      <h1 style="font-size:26px; margin-bottom:24px;" data-i18n="admin_welcome">Admin boshqaruv paneli</h1>
+      <div class="grid-4" style="margin-bottom:36px;">
+        <div class="card dash-stat"><div class="stat-num" style="font-size:26px;">58</div><div class="stat-label" data-i18n="admin_stat_pending">Kutilayotgan arizalar</div></div>
+        <div class="card dash-stat"><div class="stat-num" style="font-size:26px;">1,240</div><div class="stat-label" data-i18n="stat_startups">Ro'yxatdan o'tgan startaplar</div></div>
+        <div class="card dash-stat"><div class="stat-num" style="font-size:26px;">6,940</div><div class="stat-label" data-i18n="admin_stat_users">Foydalanuvchilar</div></div>
+        <div class="card dash-stat"><div class="stat-num" style="font-size:26px;">98.2%</div><div class="stat-label" data-i18n="admin_stat_uptime">Server ishlash vaqti</div></div>
+      </div>
+      <div class="card" style="padding:26px;">
+        <h3 style="margin-bottom:16px;" data-i18n="admin_pending_title">Tasdiqlash kutilayotgan loyihalar</h3>
+        <table class="dash-table">
+          <thead><tr><th data-i18n="th_project">Loyiha</th><th data-i18n="th_founder">Asoschi</th><th data-i18n="th_category">Kategoriya</th><th data-i18n="th_action">Amal</th></tr></thead>
+          <tbody id="adminApprovalsTbl"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer id="siteFooter">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="color:#fff; margin-bottom:14px;"><span class="logo-mark"></span> Startup Hub</div>
+        <p style="color:#aab0c6; font-size:14.5px; line-height:1.6; max-width:280px;" data-i18n="foot_about">Markazi Osiyoning startaplar, grantlar va investorlarni birlashtiruvchi xalqaro platformasi.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">IN</a><a href="#" aria-label="Telegram">TG</a><a href="#" aria-label="X">X</a>
+        </div>
+      </div>
+      <div><h4 data-i18n="foot_platform">Platforma</h4><ul>
+        <li><a href="#" onclick="goPage('projects');return false;" data-i18n="nav_projects">Startaplar</a></li>
+        <li><a href="#" onclick="goPage('competitions');return false;" data-i18n="nav_competitions">Tanlovlar</a></li>
+        <li><a href="#" onclick="goPage('grants');return false;" data-i18n="nav_grants">Grantlar</a></li>
+        <li><a href="#" onclick="goPage('investors');return false;" data-i18n="nav_investors">Investorlar</a></li>
+      </ul></div>
+      <div><h4 data-i18n="foot_company">Kompaniya</h4><ul>
+        <li><a href="#" onclick="goPage('about');return false;" data-i18n="nav_about">Biz haqimizda</a></li>
+        <li><a href="#" onclick="goPage('partners');return false;" data-i18n="nav_partners">Hamkorlar</a></li>
+        <li><a href="#" onclick="goPage('blog');return false;" data-i18n="nav_blog">Blog</a></li>
+        <li><a href="#" onclick="goPage('contact');return false;" data-i18n="nav_contact">Aloqa</a></li>
+      </ul></div>
+      <div><h4 data-i18n="foot_legal">Huquqiy</h4><ul>
+        <li><a href="#" data-i18n="foot_privacy">Maxfiylik siyosati</a></li>
+        <li><a href="#" data-i18n="foot_terms">Foydalanish shartlari</a></li>
+        <li><a href="#" onclick="goPage('login');return false;" data-i18n="nav_login">Kirish / Ro'yxatdan o'tish</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Startup Hub. All Rights Reserved.</div>
+      <div>Designed & Developed by Sharipova Madina</div>
+      <div>Author: Sharipova Madina</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ========================= TRANSLATIONS ========================= */
+const T = {
+uz:{nav_home:"Bosh sahifa",nav_about:"Biz haqimizda",nav_projects:"Startaplar",nav_competitions:"Tanlovlar",nav_grants:"Grantlar",nav_investors:"Investorlar",nav_partners:"Hamkorlar",nav_events:"Tadbirlar",nav_blog:"Blog",nav_contact:"Aloqa",nav_login:"Kirish",
+hero_eyebrow:"Markazi Osiyo startap ekotizimi",hero_title:"Buyuk g'oyalar <em>haqiqiy</em> biznesga aylanadigan joy",hero_sub:"Startup Hub — asoschilarni grantlar, investorlar, mentorlar va tanlovlar bilan bog'laydigan yagona platforma. Loyihangizni bugun ro'yxatdan o'tkazing.",
+hero_cta1:"Startapingizni yuboring",hero_cta2:"Loyihalarni ko'rish",hero_card_label:"Faol tanlov",hero_card_title:"Silk Road Startup Cup 2026",hero_card_sub:"Ariza topshirish 12 kun qoldi",
+stat_startups:"Ro'yxatdan o'tgan startaplar",stat_grants:"Taqsimlangan grantlar",stat_mentors:"Mentor va ekspertlar",stat_countries:"Davlatlar qamrovi",
+eyebrow_projects:"Tanlangan loyihalar",feat_title:"Eng ko'zga ko'ringan startaplar",view_all:"Barchasini ko'rish →",
+eyebrow_comp:"Yaqinlashib kelayotgan",comp_title:"So'nggi tanlovlar",eyebrow_grants:"Moliyalashtirish",grants_title:"Grant imkoniyatlari",
+eyebrow_success:"Ilhomlantiruvchi",success_title:"Muvaffaqiyat hikoyalari",eyebrow_testi:"Fikrlar",testi_title:"Jamoamiz nima deydi",
+eyebrow_partners_home:"Ishonch bildirgan",partners_home_title:"Hamkorlarimiz",
+crumb_about:"Biz haqimizda",about_h1:"Markazi Osiyo tadbirkorlarini kelajak sari yetaklaymiz",about_sub:"Startup Hub 2021-yilda O'zbekistonda tashkil etilgan bo'lib, hozirda mintaqadagi eng yirik startap platformasiga aylandi.",
+about_mission_h:"Bizning missiyamiz",about_mission_p:"Har bir asoschiga g'oyasini kapital, bilim va aloqalar bilan ta'minlash orqali barqaror biznesga aylantirishda yordam berish.",
+about_vision_h:"Bizning qarashimiz",about_vision_p:"2030-yilga borib Markazi Osiyoda 10,000 dan ortiq startapni qo'llab-quvvatlaydigan yetakchi ekotizimga aylanish.",
+eyebrow_team:"Jamoa",team_title:"Sizni kim boshqaradi",
+crumb_projects:"Startaplar",proj_h1:"Loyihalar katalogi",search_ph:"Loyiha nomi yoki kalit so'z bo'yicha qidirish...",filter_category:"Kategoriya",filter_status:"Holati",btn_search:"Qidirish",
+crumb_comp:"Tanlovlar",comp_h1:"Faol va yaqinlashayotgan tanlovlar",crumb_grants:"Grantlar va moliyalashtirish",grants_h1:"Startapingiz uchun mablag' toping",
+crumb_investors:"Investorlar",inv_h1:"Sarmoyadorlar tarmog'i",crumb_partners:"Hamkorlar",partners_h1:"Biz bilan hamkorlik qiluvchi tashkilotlar",
+become_partner_h:"Hamkorimizga aylaning",become_partner_p:"Startap ekotizimini rivojlantirishda birgalikda ishtirok eting.",become_partner_cta:"Biz bilan bog'laning",
+crumb_events:"Tadbirlar",events_h1:"Uchrashuvlar, treninglar va demo kunlar",crumb_blog:"Blog",blog_h1:"Yangiliklar va bilimlar markazi",
+crumb_contact:"Aloqa",contact_h1:"Biz bilan bog'lanish",form_name:"To'liq ism",form_email:"Elektron pochta",form_subject:"Mavzu",form_message:"Xabar",form_send:"Xabarni yuborish",form_password:"Parol",
+contact_addr_l:"Manzil",contact_email_l:"Elektron pochta",contact_phone_l:"Telefon",
+tab_login:"Kirish",tab_register:"Ro'yxatdan o'tish",btn_login:"Kirish",btn_register:"Ro'yxatdan o'tish",
+dash_overview:"Umumiy ko'rinish",dash_myprojects:"Mening loyihalarim",dash_bookmarks:"Saqlanganlar",dash_certs:"Sertifikatlar",dash_points:"Ball va mukofotlar",dash_premium:"Premium a'zolik",dash_notifs:"Bildirishnomalar",dash_logout:"Chiqish",
+dash_welcome:"Xush kelibsiz, Aziz!",dash_stat_projects:"Faol loyihalar",dash_stat_points:"Jamlangan ballar",dash_stat_certs:"Sertifikatlar",dash_stat_bookmarks:"Saqlangan loyihalar",dash_recent:"So'nggi faoliyat",
+th_project:"Loyiha",th_status:"Holat",th_date:"Sana",th_founder:"Asoschi",th_category:"Kategoriya",th_action:"Amal",
+admin_approvals:"Tasdiqlashlar",admin_users:"Foydalanuvchilar",admin_reports:"Hisobotlar",admin_welcome:"Admin boshqaruv paneli",
+admin_stat_pending:"Kutilayotgan arizalar",admin_stat_users:"Foydalanuvchilar",admin_stat_uptime:"Server ishlash vaqti",admin_pending_title:"Tasdiqlash kutilayotgan loyihalar",
+foot_about:"Markazi Osiyoning startaplar, grantlar va investorlarni birlashtiruvchi xalqaro platformasi.",foot_platform:"Platforma",foot_company:"Kompaniya",foot_legal:"Huquqiy",foot_privacy:"Maxfiylik siyosati",foot_terms:"Foydalanish shartlari"},
+
+kaa:{nav_home:"Bas bet",nav_about:"Biz haqqımızda",nav_projects:"Startaplar",nav_competitions:"Konkurslar",nav_grants:"Grantlar",nav_investors:"Investorlar",nav_partners:"Áriplesler",nav_events:"Ilaj-shalar",nav_blog:"Blog",nav_contact:"Baylanıs",nav_login:"Kiriw",
+hero_eyebrow:"Orta Aziya startap ekojүyesi",hero_title:"Úlken g'oyalar <em>haqıyqıy</em> biznes bolıp ózgeretugın orın",hero_sub:"Startup Hub — tiykarlawshılardı grantlar, investorlar, mentorlar hám konkurslar menen baylanıstıratugın yekten-bir platforma.",
+hero_cta1:"Startapıńızdı jiberiń",hero_cta2:"Loyihalardı kóriw",hero_card_label:"Aktiv konkurs",hero_card_title:"Silk Road Startup Cup 2026",hero_card_sub:"Ariza tapsırıwg'a 12 kún qaldı",
+stat_startups:"Dizimge alıng'an startaplar",stat_grants:"Bólistirilgen grantlar",stat_mentors:"Mentor hám eksperler",stat_countries:"Mámleketler qamtıwı",
+eyebrow_projects:"Tańlanǵan loyihalar",feat_title:"Eń kózge kórinerlik startaplar",view_all:"Barlıǵın kóriw →",
+eyebrow_comp:"Jaqınlasıp kiyatırǵan",comp_title:"Sońǵı konkurslar",eyebrow_grants:"Qárejetlendiriw",grants_title:"Grant múmkinshilikleri",
+eyebrow_success:"Ilhamlandırıwshı",success_title:"Table:Sátlik tarixları",eyebrow_testi:"Pikirler",testi_title:"Jamaatımız ne deydi",
+eyebrow_partners_home:"Isenim bildirgen",partners_home_title:"Áriplesimiz",
+crumb_about:"Biz haqqımızda",about_h1:"Orta Aziya tájiriybeshilerin kelesheke alıp barıw",about_sub:"Startup Hub 2021-jılı O'zbekstanda dúzilgen bolıp, házir regiondaǵı eń úlken startap platformasına aylandı.",
+about_mission_h:"Missiyamız",about_mission_p:"Hár bir tiykarlawshıǵa oy-pikirin kapital, bilim hám baylanıslar menen tásiyinlew arqalı turaqlı biznese aylandırıwǵa járdem beriw.",
+about_vision_h:"Kózqarasımız",about_vision_p:"2030-jılǵa shekem Orta Aziyada 10,000 nan aslam startaptı qollap-quwatlaytuǵın jetekshi ekojúye bolıw.",
+eyebrow_team:"Jamaat",team_title:"Sizdi kim basqaradı",
+crumb_projects:"Startaplar",proj_h1:"Loyihalar katalogı",search_ph:"Loyiha atı yamasa kilt sóz boyınsha izlew...",filter_category:"Kategoriya",filter_status:"Jaǵdayı",btn_search:"Izlew",
+crumb_comp:"Konkurslar",comp_h1:"Aktiv hám jaqınlasıp kiyatırǵan konkurslar",crumb_grants:"Grantlar hám qárejetlendiriw",grants_h1:"Startapıńız ushın qarjı tabıń",
+crumb_investors:"Investorlar",inv_h1:"Investorlar tarmaǵı",crumb_partners:"Áriplesler",partners_h1:"Biz benen áriplesetuǵın shólkemler",
+become_partner_h:"Áriplesimiz bolıń",become_partner_p:"Startap ekojúyesin rawajlandırıwda birgeliktе qatnasıń.",become_partner_cta:"Biz benen baylanısıń",
+crumb_events:"Ilaj-shalar",events_h1:"Ushırasıwlar, treningler hám demo-kúnler",crumb_blog:"Blog",blog_h1:"Jańalıqlar hám bilim orayı",
+crumb_contact:"Baylanıs",contact_h1:"Biz benen baylanısıw",form_name:"Tolıq atı",form_email:"Elektron pochta",form_subject:"Tema",form_message:"Xabar",form_send:"Xabardı jiberiw",form_password:"Parol",
+contact_addr_l:"Mánzil",contact_email_l:"Elektron pochta",contact_phone_l:"Telefon",
+tab_login:"Kiriw",tab_register:"Dizimnen ótiw",btn_login:"Kiriw",btn_register:"Dizimnen ótiw",
+dash_overview:"Ulıwma kórinis",dash_myprojects:"Meniń loyihalarım",dash_bookmarks:"Saqlanǵanlar",dash_certs:"Sertifikatlar",dash_points:"Ball hám sıylıqlar",dash_premium:"Premium aǵzalıq",dash_notifs:"Bildirimler",dash_logout:"Shıǵıw",
+dash_welcome:"Qosh keldińiz!",dash_stat_projects:"Aktiv loyihalar",dash_stat_points:"Jıynalǵan ballar",dash_stat_certs:"Sertifikatlar",dash_stat_bookmarks:"Saqlanǵan loyihalar",dash_recent:"Sońǵı activlik",
+th_project:"Loyiha",th_status:"Jaǵday",th_date:"Sáne",th_founder:"Tiykarlawshı",th_category:"Kategoriya",th_action:"Ámel",
+admin_approvals:"Tastıyıqlawlar",admin_users:"Paydalanıwshılar",admin_reports:"Esabatlar",admin_welcome:"Admin basqarıw paneli",
+admin_stat_pending:"Kútilip atırǵan arizalar",admin_stat_users:"Paydalanıwshılar",admin_stat_uptime:"Server islew waqtı",admin_pending_title:"Tastıyıqlaw kútilip atırǵan loyihalar",
+foot_about:"Orta Aziyanıń startaplar, grantlar hám investorlardı birlestiretuǵın halıqaralıq platforması.",foot_platform:"Platforma",foot_company:"Kompaniya",foot_legal:"Huqıqıy",foot_privacy:"Maxfiylik siyasatı",foot_terms:"Paydalanıw shártleri"},
+
+kk:{nav_home:"Басты бет",nav_about:"Біз туралы",nav_projects:"Стартаптар",nav_competitions:"Байқаулар",nav_grants:"Гранттар",nav_investors:"Инвесторлар",nav_partners:"Серіктестер",nav_events:"Іс-шаралар",nav_blog:"Блог",nav_contact:"Байланыс",nav_login:"Кіру",
+hero_eyebrow:"Орталық Азия старт-ап экожүйесі",hero_title:"Үлкен идеялар <em>нақты</em> бизнеске айналатын орын",hero_sub:"Startup Hub — негізін қалаушыларды гранттар, инвесторлар, тәлімгерлер және байқаулармен байланыстыратын жалғыз платформа.",
+hero_cta1:"Стартапыңызды жіберіңіз",hero_cta2:"Жобаларды қарау",hero_card_label:"Белсенді байқау",hero_card_title:"Silk Road Startup Cup 2026",hero_card_sub:"Өтінім беруге 12 күн қалды",
+stat_startups:"Тіркелген стартаптар",stat_grants:"Бөлінген гранттар",stat_mentors:"Тәлімгерлер мен сарапшылар",stat_countries:"Елдер қамтуы",
+eyebrow_projects:"Таңдаулы жобалар",feat_title:"Ең көрнекті стартаптар",view_all:"Барлығын көру →",
+eyebrow_comp:"Жақындап келе жатқан",comp_title:"Соңғы байқаулар",eyebrow_grants:"Қаржыландыру",grants_title:"Грант мүмкіндіктері",
+eyebrow_success:"Шабыттандыратын",success_title:"Табыс тарихтары",eyebrow_testi:"Пікірлер",testi_title:"Командамыз не дейді",
+eyebrow_partners_home:"Сенім артқан",partners_home_title:"Серіктестеріміз",
+crumb_about:"Біз туралы",about_h1:"Орталық Азия кәсіпкерлерін болашаққа жетелейміз",about_sub:"Startup Hub 2021 жылы Өзбекстанда құрылып, қазір аймақтағы ең ірі старт-ап платформасына айналды.",
+about_mission_h:"Біздің миссиямыз",about_mission_p:"Әр негізін қалаушыға идеясын капитал, білім және байланыстармен қамтамасыз ету арқылы тұрақты бизнеске айналдыруға көмектесу.",
+about_vision_h:"Біздің көзқарасымыз",about_vision_p:"2030 жылға қарай Орталық Азияда 10 000-нан астам стартапты қолдайтын жетекші экожүйе болу.",
+eyebrow_team:"Команда",team_title:"Сізді кім басқарады",
+crumb_projects:"Стартаптар",proj_h1:"Жобалар каталогы",search_ph:"Жоба атауы немесе кілт сөз бойынша іздеу...",filter_category:"Санат",filter_status:"Мәртебесі",btn_search:"Іздеу",
+crumb_comp:"Байқаулар",comp_h1:"Белсенді және жақындап келе жатқан байқаулар",crumb_grants:"Гранттар мен қаржыландыру",grants_h1:"Стартабыңызға қаражат табыңыз",
+crumb_investors:"Инвесторлар",inv_h1:"Инвесторлар желісі",crumb_partners:"Серіктестер",partners_h1:"Бізбен серіктес ұйымдар",
+become_partner_h:"Серіктесіміз болыңыз",become_partner_p:"Старт-ап экожүйесін дамытуға бірге қатысыңыз.",become_partner_cta:"Бізбен байланысыңыз",
+crumb_events:"Іс-шаралар",events_h1:"Кездесулер, тренингтер және демо-күндер",crumb_blog:"Блог",blog_h1:"Жаңалықтар мен білім орталығы",
+crumb_contact:"Байланыс",contact_h1:"Бізбен байланысу",form_name:"Толық аты-жөні",form_email:"Электрондық пошта",form_subject:"Тақырып",form_message:"Хабарлама",form_send:"Хабарламаны жіберу",form_password:"Құпия сөз",
+contact_addr_l:"Мекенжай",contact_email_l:"Электрондық пошта",contact_phone_l:"Телефон",
+tab_login:"Кіру",tab_register:"Тіркелу",btn_login:"Кіру",btn_register:"Тіркелу",
+dash_overview:"Жалпы шолу",dash_myprojects:"Менің жобаларым",dash_bookmarks:"Сақталғандар",dash_certs:"Сертификаттар",dash_points:"Ұпай және сыйақылар",dash_premium:"Премиум мүшелік",dash_notifs:"Хабарландырулар",dash_logout:"Шығу",
+dash_welcome:"Қош келдіңіз!",dash_stat_projects:"Белсенді жобалар",dash_stat_points:"Жиналған ұпайлар",dash_stat_certs:"Сертификаттар",dash_stat_bookmarks:"Сақталған жобалар",dash_recent:"Соңғы белсенділік",
+th_project:"Жоба",th_status:"Мәртебе",th_date:"Күні",th_founder:"Негізін қалаушы",th_category:"Санат",th_action:"Әрекет",
+admin_approvals:"Растаулар",admin_users:"Пайдаланушылар",admin_reports:"Есептер",admin_welcome:"Әкімші басқару панелі",
+admin_stat_pending:"Күтілетін өтінімдер",admin_stat_users:"Пайдаланушылар",admin_stat_uptime:"Сервер жұмыс уақыты",admin_pending_title:"Растауды күтетін жобалар",
+foot_about:"Орталық Азияның стартаптарын, гранттарын және инвесторларын біріктіретін халықаралық платформа.",foot_platform:"Платформа",foot_company:"Компания",foot_legal:"Заңды",foot_privacy:"Құпиялылық саясаты",foot_terms:"Пайдалану шарттары"},
+
+tr:{nav_home:"Ana Sayfa",nav_about:"Hakkımızda",nav_projects:"Girişimler",nav_competitions:"Yarışmalar",nav_grants:"Hibeler",nav_investors:"Yatırımcılar",nav_partners:"Ortaklar",nav_events:"Etkinlikler",nav_blog:"Blog",nav_contact:"İletişim",nav_login:"Giriş Yap",
+hero_eyebrow:"Orta Asya'nın Girişim Ekosistemi",hero_title:"Büyük fikirlerin <em>gerçek</em> işlere dönüştüğü yer",hero_sub:"Startup Hub — girişimcileri hibeler, yatırımcılar, mentorlar ve yarışmalarla buluşturan tek platform. Projenizi bugün kaydedin.",
+hero_cta1:"Girişiminizi Gönderin",hero_cta2:"Projeleri Keşfedin",hero_card_label:"Aktif Yarışma",hero_card_title:"Silk Road Startup Cup 2026",hero_card_sub:"Başvuruya 12 gün kaldı",
+stat_startups:"Kayıtlı Girişimler",stat_grants:"Dağıtılan Hibeler",stat_mentors:"Mentor ve Uzmanlar",stat_countries:"Ülke Kapsamı",
+eyebrow_projects:"Öne Çıkan Projeler",feat_title:"En Dikkat Çeken Girişimler",view_all:"Tümünü Gör →",
+eyebrow_comp:"Yaklaşan",comp_title:"Son Yarışmalar",eyebrow_grants:"Finansman",grants_title:"Hibe Fırsatları",
+eyebrow_success:"İlham Verici",success_title:"Başarı Hikayeleri",eyebrow_testi:"Görüşler",testi_title:"Topluluğumuz Ne Diyor",
+eyebrow_partners_home:"Güvenilen",partners_home_title:"İş Ortaklarımız",
+crumb_about:"Hakkımızda",about_h1:"Orta Asyalı girişimcileri geleceğe taşıyoruz",about_sub:"Startup Hub, 2021'de Özbekistan'da kuruldu ve bugün bölgenin en büyük girişim platformu haline geldi.",
+about_mission_h:"Misyonumuz",about_mission_p:"Her girişimciye fikrini sermaye, bilgi ve bağlantılarla destekleyerek sürdürülebilir bir işe dönüştürmesine yardımcı olmak.",
+about_vision_h:"Vizyonumuz",about_vision_p:"2030 yılına kadar Orta Asya'da 10.000'den fazla girişimi destekleyen öncü ekosistem olmak.",
+eyebrow_team:"Ekip",team_title:"Sizi Kim Yönetiyor",
+crumb_projects:"Girişimler",proj_h1:"Proje Kataloğu",search_ph:"Proje adı veya anahtar kelimeyle arayın...",filter_category:"Kategori",filter_status:"Durum",btn_search:"Ara",
+crumb_comp:"Yarışmalar",comp_h1:"Aktif ve Yaklaşan Yarışmalar",crumb_grants:"Hibeler ve Finansman",grants_h1:"Girişiminiz İçin Fon Bulun",
+crumb_investors:"Yatırımcılar",inv_h1:"Yatırımcı Ağı",crumb_partners:"Ortaklar",partners_h1:"Bizimle Çalışan Kuruluşlar",
+become_partner_h:"Ortağımız Olun",become_partner_p:"Girişim ekosistemini geliştirmede bize katılın.",become_partner_cta:"Bize Ulaşın",
+crumb_events:"Etkinlikler",events_h1:"Buluşmalar, Eğitimler ve Demo Günleri",crumb_blog:"Blog",blog_h1:"Haberler ve Bilgi Merkezi",
+crumb_contact:"İletişim",contact_h1:"Bize Ulaşın",form_name:"Ad Soyad",form_email:"E-posta",form_subject:"Konu",form_message:"Mesaj",form_send:"Mesajı Gönder",form_password:"Şifre",
+contact_addr_l:"Adres",contact_email_l:"E-posta",contact_phone_l:"Telefon",
+tab_login:"Giriş Yap",tab_register:"Kayıt Ol",btn_login:"Giriş Yap",btn_register:"Kayıt Ol",
+dash_overview:"Genel Bakış",dash_myprojects:"Projelerim",dash_bookmarks:"Kaydedilenler",dash_certs:"Sertifikalar",dash_points:"Puan ve Ödüller",dash_premium:"Premium Üyelik",dash_notifs:"Bildirimler",dash_logout:"Çıkış Yap",
+dash_welcome:"Hoş geldiniz!",dash_stat_projects:"Aktif Projeler",dash_stat_points:"Toplanan Puanlar",dash_stat_certs:"Sertifikalar",dash_stat_bookmarks:"Kaydedilen Projeler",dash_recent:"Son Etkinlik",
+th_project:"Proje",th_status:"Durum",th_date:"Tarih",th_founder:"Kurucu",th_category:"Kategori",th_action:"İşlem",
+admin_approvals:"Onaylar",admin_users:"Kullanıcılar",admin_reports:"Raporlar",admin_welcome:"Yönetici Paneli",
+admin_stat_pending:"Bekleyen Başvurular",admin_stat_users:"Kullanıcılar",admin_stat_uptime:"Sunucu Çalışma Süresi",admin_pending_title:"Onay Bekleyen Projeler",
+foot_about:"Orta Asya'nın girişimlerini, hibelerini ve yatırımcılarını bir araya getiren uluslararası platform.",foot_platform:"Platform",foot_company:"Şirket",foot_legal:"Yasal",foot_privacy:"Gizlilik Politikası",foot_terms:"Kullanım Şartları"},
+
+en:{nav_home:"Home",nav_about:"About",nav_projects:"Startups",nav_competitions:"Competitions",nav_grants:"Grants",nav_investors:"Investors",nav_partners:"Partners",nav_events:"Events",nav_blog:"Blog",nav_contact:"Contact",nav_login:"Log In",
+hero_eyebrow:"Central Asia's Startup Ecosystem",hero_title:"Where bold ideas become <em>real</em> ventures",hero_sub:"Startup Hub is the single platform connecting founders with grants, investors, mentors, and competitions. Register your project today.",
+hero_cta1:"Submit Your Startup",hero_cta2:"Explore Projects",hero_card_label:"Active Competition",hero_card_title:"Silk Road Startup Cup 2026",hero_card_sub:"12 days left to apply",
+stat_startups:"Registered Startups",stat_grants:"Grants Distributed",stat_mentors:"Mentors & Experts",stat_countries:"Countries Reached",
+eyebrow_projects:"Featured Projects",feat_title:"The Most Notable Startups",view_all:"View All →",
+eyebrow_comp:"Coming Up",comp_title:"Latest Competitions",eyebrow_grants:"Funding",grants_title:"Grant Opportunities",
+eyebrow_success:"Inspiring",success_title:"Success Stories",eyebrow_testi:"Testimonials",testi_title:"What Our Community Says",
+eyebrow_partners_home:"Trusted By",partners_home_title:"Our Partners",
+crumb_about:"About Us",about_h1:"Guiding Central Asia's entrepreneurs into the future",about_sub:"Startup Hub was founded in 2021 in Uzbekistan and has since grown into the region's largest startup platform.",
+about_mission_h:"Our Mission",about_mission_p:"To help every founder turn their idea into a sustainable business by providing capital, knowledge, and connections.",
+about_vision_h:"Our Vision",about_vision_p:"To become the leading ecosystem supporting over 10,000 startups across Central Asia by 2030.",
+eyebrow_team:"Team",team_title:"Who's Behind Startup Hub",
+crumb_projects:"Startups",proj_h1:"Project Catalog",search_ph:"Search by project name or keyword...",filter_category:"Category",filter_status:"Status",btn_search:"Search",
+crumb_comp:"Competitions",comp_h1:"Active and Upcoming Competitions",crumb_grants:"Grants & Funding",grants_h1:"Find Funding for Your Startup",
+crumb_investors:"Investors",inv_h1:"Investor Network",crumb_partners:"Partners",partners_h1:"Organizations We Work With",
+become_partner_h:"Become Our Partner",become_partner_p:"Join us in growing the startup ecosystem together.",become_partner_cta:"Get in Touch",
+crumb_events:"Events",events_h1:"Meetups, Trainings & Demo Days",crumb_blog:"Blog",blog_h1:"News & Knowledge Hub",
+crumb_contact:"Contact",contact_h1:"Get in Touch",form_name:"Full Name",form_email:"Email",form_subject:"Subject",form_message:"Message",form_send:"Send Message",form_password:"Password",
+contact_addr_l:"Address",contact_email_l:"Email",contact_phone_l:"Phone",
+tab_login:"Log In",tab_register:"Register",btn_login:"Log In",btn_register:"Create Account",
+dash_overview:"Overview",dash_myprojects:"My Projects",dash_bookmarks:"Bookmarks",dash_certs:"Certificates",dash_points:"Points & Rewards",dash_premium:"Premium Membership",dash_notifs:"Notifications",dash_logout:"Log Out",
+dash_welcome:"Welcome back!",dash_stat_projects:"Active Projects",dash_stat_points:"Points Earned",dash_stat_certs:"Certificates",dash_stat_bookmarks:"Saved Projects",dash_recent:"Recent Activity",
+th_project:"Project",th_status:"Status",th_date:"Date",th_founder:"Founder",th_category:"Category",th_action:"Action",
+admin_approvals:"Approvals",admin_users:"Users",admin_reports:"Reports",admin_welcome:"Admin Dashboard",
+admin_stat_pending:"Pending Applications",admin_stat_users:"Users",admin_stat_uptime:"Server Uptime",admin_pending_title:"Projects Awaiting Approval",
+foot_about:"The international platform connecting Central Asia's startups, grants, and investors.",foot_platform:"Platform",foot_company:"Company",foot_legal:"Legal",foot_privacy:"Privacy Policy",foot_terms:"Terms of Service"},
+
+ru:{nav_home:"Главная",nav_about:"О нас",nav_projects:"Стартапы",nav_competitions:"Конкурсы",nav_grants:"Гранты",nav_investors:"Инвесторы",nav_partners:"Партнёры",nav_events:"Мероприятия",nav_blog:"Блог",nav_contact:"Контакты",nav_login:"Войти",
+hero_eyebrow:"Стартап-экосистема Центральной Азии",hero_title:"Место, где смелые идеи становятся <em>настоящим</em> бизнесом",hero_sub:"Startup Hub — единая платформа, объединяющая основателей с грантами, инвесторами, менторами и конкурсами. Зарегистрируйте свой проект уже сегодня.",
+hero_cta1:"Отправить стартап",hero_cta2:"Смотреть проекты",hero_card_label:"Активный конкурс",hero_card_title:"Silk Road Startup Cup 2026",hero_card_sub:"Осталось 12 дней для подачи заявки",
+stat_startups:"Зарегистрированных стартапов",stat_grants:"Выдано грантов",stat_mentors:"Менторов и экспертов",stat_countries:"Стран охвата",
+eyebrow_projects:"Избранные проекты",feat_title:"Самые заметные стартапы",view_all:"Смотреть все →",
+eyebrow_comp:"Скоро",comp_title:"Последние конкурсы",eyebrow_grants:"Финансирование",grants_title:"Грантовые возможности",
+eyebrow_success:"Вдохновляющее",success_title:"Истории успеха",eyebrow_testi:"Отзывы",testi_title:"Что говорит наше сообщество",
+eyebrow_partners_home:"Нам доверяют",partners_home_title:"Наши партнёры",
+crumb_about:"О нас",about_h1:"Ведём предпринимателей Центральной Азии в будущее",about_sub:"Startup Hub основан в 2021 году в Узбекистане и вырос в крупнейшую стартап-платформу региона.",
+about_mission_h:"Наша миссия",about_mission_p:"Помочь каждому основателю превратить идею в устойчивый бизнес, предоставляя капитал, знания и связи.",
+about_vision_h:"Наше видение",about_vision_p:"К 2030 году стать ведущей экосистемой, поддерживающей более 10 000 стартапов в Центральной Азии.",
+eyebrow_team:"Команда",team_title:"Кто стоит за Startup Hub",
+crumb_projects:"Стартапы",proj_h1:"Каталог проектов",search_ph:"Поиск по названию проекта или ключевому слову...",filter_category:"Категория",filter_status:"Статус",btn_search:"Искать",
+crumb_comp:"Конкурсы",comp_h1:"Активные и предстоящие конкурсы",crumb_grants:"Гранты и финансирование",grants_h1:"Найдите финансирование для стартапа",
+crumb_investors:"Инвесторы",inv_h1:"Сеть инвесторов",crumb_partners:"Партнёры",partners_h1:"Организации, с которыми мы работаем",
+become_partner_h:"Станьте нашим партнёром",become_partner_p:"Присоединяйтесь к развитию стартап-экосистемы вместе с нами.",become_partner_cta:"Связаться с нами",
+crumb_events:"Мероприятия",events_h1:"Встречи, тренинги и демо-дни",crumb_blog:"Блог",blog_h1:"Центр новостей и знаний",
+crumb_contact:"Контакты",contact_h1:"Свяжитесь с нами",form_name:"Полное имя",form_email:"Эл. почта",form_subject:"Тема",form_message:"Сообщение",form_send:"Отправить сообщение",form_password:"Пароль",
+contact_addr_l:"Адрес",contact_email_l:"Эл. почта",contact_phone_l:"Телефон",
+tab_login:"Войти",tab_register:"Регистрация",btn_login:"Войти",btn_register:"Зарегистрироваться",
+dash_overview:"Обзор",dash_myprojects:"Мои проекты",dash_bookmarks:"Закладки",dash_certs:"Сертификаты",dash_points:"Баллы и награды",dash_premium:"Премиум-подписка",dash_notifs:"Уведомления",dash_logout:"Выйти",
+dash_welcome:"Добро пожаловать!",dash_stat_projects:"Активные проекты",dash_stat_points:"Накоплено баллов",dash_stat_certs:"Сертификаты",dash_stat_bookmarks:"Сохранённые проекты",dash_recent:"Последняя активность",
+th_project:"Проект",th_status:"Статус",th_date:"Дата",th_founder:"Основатель",th_category:"Категория",th_action:"Действие",
+admin_approvals:"Одобрения",admin_users:"Пользователи",admin_reports:"Отчёты",admin_welcome:"Панель администратора",
+admin_stat_pending:"Заявки на рассмотрении",admin_stat_users:"Пользователи",admin_stat_uptime:"Время работы сервера",admin_pending_title:"Проекты, ожидающие одобрения",
+foot_about:"Международная платформа, объединяющая стартапы, гранты и инвесторов Центральной Азии.",foot_platform:"Платформа",foot_company:"Компания",foot_legal:"Правовая информация",foot_privacy:"Политика конфиденциальности",foot_terms:"Условия использования"}
+};
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  localStorage.setItem = localStorage.setItem || function(){}; // safety no-op fallback
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(T[lang] && T[lang][key]!==undefined){ el.innerHTML = T[lang][key]; }
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-ph');
+    if(T[lang] && T[lang][key]!==undefined){ el.setAttribute('placeholder', T[lang][key]); }
+  });
+  document.getElementById('langSwitch').value = lang;
+}
+
+/* ========================= PAGE ROUTING ========================= */
+function goPage(name){
+  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active', a.dataset.page===name));
+  document.getElementById('navlinks').classList.remove('open');
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant':'auto'});
+  const footer = document.getElementById('siteFooter');
+  footer.style.display = (name.startsWith('dashboard')) ? 'none' : 'block';
+}
+function switchAuth(which){
+  document.getElementById('tabLoginBtn').classList.toggle('active', which==='login');
+  document.getElementById('tabRegBtn').classList.toggle('active', which==='register');
+  document.getElementById('authLogin').style.display = which==='login' ? 'block':'none';
+  document.getElementById('authReg').style.display = which==='register' ? 'block':'none';
+}
+
+/* ========================= DEMO DATA RENDER ========================= */
+const projects = [
+  {name:"AgroSense", cat:"AgriTech", tag:"AI", desc:"Smart soil-sensor network helping farmers optimize irrigation across the Fergana Valley.", likes:238, cm:41},
+  {name:"PaySilk", cat:"FinTech", tag:"Payments", desc:"Cross-border micro-payments rail for Central Asian freelancers and small merchants.", likes:412, cm:76},
+  {name:"EcoYurt", cat:"CleanTech", tag:"Sustainability", desc:"Modular solar-powered housing units designed for nomadic and rural communities.", likes:189, cm:33},
+  {name:"TilMate", cat:"EdTech", tag:"Languages", desc:"AI tutor teaching Uzbek, Kazakh and Karakalpak through adaptive conversation practice.", likes:301, cm:58},
+  {name:"CargoRoute", cat:"Logistics", tag:"B2B", desc:"Real-time freight matching platform along the Silk Road trade corridor.", likes:154, cm:22},
+  {name:"MedLink Asia", cat:"HealthTech", tag:"Telemedicine", desc:"Teleconsultation network connecting rural clinics with specialist doctors.", likes:276, cm:49},
+];
+function projCard(p){
+  return `<div class="proj-card card reveal in">
+    <div class="proj-thumb"></div>
+    <div class="proj-meta"><span class="tag">${p.cat}</span><span class="tag">${p.tag}</span></div>
+    <h3 style="font-size:19px;">${p.name}</h3>
+    <p style="font-size:14px; color:#5a6377; line-height:1.55;">${p.desc}</p>
+    <div class="proj-actions">
+      <span>♥ ${p.likes}</span><span>💬 ${p.cm}</span><span style="margin-left:auto;">🔖</span>
+    </div>
+  </div>`;
+}
+document.getElementById('homeProjects').innerHTML = projects.slice(0,3).map(projCard).join('');
+document.getElementById('allProjects').innerHTML = projects.map(projCard).join('');
+['AgriTech','FinTech','CleanTech','EdTech','Logistics','HealthTech'].forEach((c,i)=>{
+  document.getElementById('tagChips').innerHTML += `<span class="chip ${i===0?'active':''}">${c}</span>`;
+});
+
+const comps = [
+  {name:"Silk Road Startup Cup 2026", status:"open", note:"Applications close in 12 days", prize:"$50,000 prize pool"},
+  {name:"GreenTech Central Asia Challenge", status:"soon", note:"Opens next month", prize:"$20,000 prize pool"},
+  {name:"FinTech Founders Sprint", status:"open", note:"Applications close in 25 days", prize:"$30,000 prize pool"},
+  {name:"Women in Tech Pitch Day", status:"open", note:"Applications close in 8 days", prize:"$15,000 prize pool"},
+  {name:"AgriTech Innovation Award", status:"closed", note:"Winners announced", prize:"$25,000 prize pool"},
+  {name:"University Startup League", status:"soon", note:"Opens in 3 weeks", prize:"$10,000 prize pool"},
+];
+function compCard(c){
+  const cls = c.status==='open'?'badge-open':(c.status==='soon'?'badge-soon':'badge-closed');
+  const label = c.status==='open'?'Open':(c.status==='soon'?'Opening Soon':'Closed');
+  return `<div class="card reveal in" style="padding:24px;">
+    <span class="badge-status ${cls}">${label}</span>
+    <h3 style="font-size:19px; margin-top:14px;">${c.name}</h3>
+    <p style="font-size:14px; color:#5a6377; margin-top:8px;">${c.note}</p>
+    <p style="font-size:13px; color:var(--gold); font-weight:700; margin-top:10px;">${c.prize}</p>
+  </div>`;
+}
+document.getElementById('homeComps').innerHTML = comps.slice(0,3).map(compCard).join('');
+document.getElementById('allComps').innerHTML = comps.map(compCard).join('');
+
+const grants = [
+  {name:"Founders First Grant", amount:"$5,000", stage:"Pre-seed", deadline:"Aug 30, 2026"},
+  {name:"Regional Growth Fund", amount:"$25,000", stage:"Seed", deadline:"Sep 15, 2026"},
+  {name:"Women Founders Grant", amount:"$8,000", stage:"Pre-seed", deadline:"Aug 20, 2026"},
+  {name:"Digital Uzbekistan Grant", amount:"$40,000", stage:"Growth", deadline:"Oct 5, 2026"},
+  {name:"Rural Innovation Grant", amount:"$12,000", stage:"Seed", deadline:"Sep 1, 2026"},
+  {name:"Climate Impact Fund", amount:"$30,000", stage:"Seed", deadline:"Sep 28, 2026"},
+];
+function grantCard(g){
+  return `<div class="card reveal in" style="padding:24px;">
+    <div class="stat-num" style="font-size:26px;">${g.amount}</div>
+    <h3 style="font-size:18px; margin-top:10px;">${g.name}</h3>
+    <div style="display:flex; justify-content:space-between; margin-top:14px; font-size:13px; color:#5a6377;">
+      <span class="tag">${g.stage}</span><span>Deadline: ${g.deadline}</span>
+    </div>
+  </div>`;
+}
+document.getElementById('homeGrants').innerHTML = grants.slice(0,3).map(grantCard).join('');
+document.getElementById('allGrants').innerHTML = grants.map(grantCard).join('');
+
+const success = [
+  {name:"AgroSense", quote:"Startup Hub connected us with our lead investor within three weeks of submitting our project.", founder:"— Dilnoza K., Founder"},
+  {name:"PaySilk", quote:"The grant program gave us the runway to launch in four new cities across the region.", founder:"— Timur A., Co-founder"},
+];
+document.getElementById('homeSuccess').innerHTML = success.map(s=>`
+  <div class="testi-card card reveal in" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14);">
+    <div class="testi-quote" style="color:#fff;">"${s.quote}"</div>
+    <div style="display:flex; align-items:center; gap:12px; margin-top:20px;">
+      <div class="avatar"></div><div><div style="font-weight:700;">${s.founder}</div><div style="font-size:13px; opacity:.7;">${s.name}</div></div>
+    </div>
+  </div>`).join('');
+
+const testi = [
+  {q:"A genuinely well-run platform — transparent judging and real follow-up support after the competition.", n:"Nodira Yusupova", r:"Founder, TilMate"},
+  {q:"We found two mentors and our first enterprise client through Startup Hub's investor network.", n:"Aibek Seitkali", r:"CEO, CargoRoute"},
+  {q:"The certificate and points system kept our whole team motivated throughout the accelerator.", n:"Elvin Rahimov", r:"Founder, MedLink Asia"},
+];
+document.getElementById('homeTesti').innerHTML = testi.map(t=>`
+  <div class="testi-card card reveal in">
+    <div class="testi-quote">"${t.q}"</div>
+    <div style="display:flex; align-items:center; gap:12px; margin-top:20px;">
+      <div class="avatar"></div><div><div style="font-weight:700;">${t.n}</div><div style="font-size:13px; color:#5a6377;">${t.r}</div></div>
+    </div>
+  </div>`).join('');
+
+const partnerNames = ["IT Park Uzbekistan","Silk Road Ventures","Central Asia Bank","TechHub Almaty","Business Turkiye","Global Founders Network","Digital Kazakhstan","Innovate Karakalpakstan"];
+function partnerLogo(n){ return `<div class="card reveal in" style="padding:26px; display:flex; align-items:center; justify-content:center; text-align:center; font-weight:700; color:#5a6377; min-height:90px;">${n}</div>`; }
+document.getElementById('homePartners').innerHTML = partnerNames.slice(0,4).map(partnerLogo).join('');
+document.getElementById('allPartners').innerHTML = partnerNames.map(partnerLogo).join('');
+
+const investors = [
+  {n:"Sardor Mirzayev", f:"Tashkent Capital Partners", focus:"FinTech · Seed"},
+  {n:"Aigerim Bekova", f:"Almaty Angels", focus:"AgriTech · Pre-seed"},
+  {n:"Emre Yıldız", f:"Bosphorus Growth Fund", focus:"SaaS · Series A"},
+  {n:"Farrukh Tashkentov", f:"Silk Road Ventures", focus:"CleanTech · Seed"},
+  {n:"Olga Petrova", f:"Eurasia Angel Network", focus:"HealthTech · Pre-seed"},
+  {n:"Bekzod Rashidov", f:"IT Park Fund", focus:"DeepTech · Seed"},
+  {n:"Dana Nurlanovna", f:"Kazakh Growth Capital", focus:"Logistics · Series A"},
+  {n:"Cem Aydın", f:"Anatolia Ventures", focus:"EdTech · Pre-seed"},
+];
+document.getElementById('allInvestors').innerHTML = investors.map(i=>`
+  <div class="card reveal in" style="padding:24px; text-align:center;">
+    <div class="avatar" style="margin:0 auto 14px;"></div>
+    <h3 style="font-size:16.5px;">${i.n}</h3>
+    <p style="font-size:13px; color:#5a6377; margin-top:4px;">${i.f}</p>
+    <span class="tag" style="margin-top:12px;">${i.focus}</span>
+  </div>`).join('');
+
+const events = [
+  {d:"12 AUG", t:"Founders Meetup — Tashkent", l:"IT Park Innovation Hall"},
+  {d:"03 SEP", t:"Investor Demo Day", l:"Online + Almaty"},
+  {d:"21 SEP", t:"Grant Writing Workshop", l:"Online"},
+  {d:"09 OCT", t:"Silk Road Startup Cup Finals", l:"Tashkent Innovation Tower"},
+];
+document.getElementById('allEvents').innerHTML = events.map(e=>`
+  <div class="event-item reveal in">
+    <div class="event-date">${e.d}</div><div class="event-line"></div>
+    <div><h3 style="font-size:18px;">${e.t}</h3><p style="font-size:14px; color:#5a6377; margin-top:6px;">${e.l}</p></div>
+  </div>`).join('');
+
+const blogs = [
+  {t:"How to write a grant application investors trust", c:"Fundraising", d:"Jul 18, 2026"},
+  {t:"Inside the Silk Road Startup Cup judging process", c:"Competitions", d:"Jul 10, 2026"},
+  {t:"Five Central Asian startups to watch in 2026", c:"Community", d:"Jun 29, 2026"},
+  {t:"Building a pitch deck for regional investors", c:"Guides", d:"Jun 15, 2026"},
+  {t:"What the new digital economy law means for founders", c:"Policy", d:"Jun 2, 2026"},
+  {t:"Mentor spotlight: scaling from Tashkent to Istanbul", c:"Stories", d:"May 21, 2026"},
+];
+document.getElementById('allBlog').innerHTML = blogs.map(b=>`
+  <div class="card reveal in" style="padding:0; overflow:hidden;">
+    <div style="height:150px; background:linear-gradient(135deg,var(--teal),var(--gold));"></div>
+    <div style="padding:22px;"><span class="tag">${b.c}</span>
+      <h3 style="font-size:17.5px; margin-top:12px; line-height:1.4;">${b.t}</h3>
+      <p style="font-size:13px; color:#5a6377; margin-top:10px;">${b.d}</p>
+    </div>
+  </div>`).join('');
+
+const teamData = [
+  {n:"Sharipova Madina", r:"Founder & CEO"},
+  {n:"Javlon Karimov", r:"Chief Product Officer"},
+  {n:"Aiperi Nurlanova", r:"Head of Partnerships"},
+  {n:"Bekzod Islamov", r:"Head of Engineering"},
+];
+document.getElementById('teamGrid').innerHTML = teamData.map(m=>`
+  <div class="card reveal in" style="padding:24px; text-align:center;">
+    <div class="avatar" style="margin:0 auto 14px; width:64px; height:64px;"></div>
+    <h3 style="font-size:16.5px;">${m.n}</h3><p style="font-size:13px; color:#5a6377; margin-top:4px;">${m.r}</p>
+  </div>`).join('');
+
+document.getElementById('userActivityTbl').innerHTML = [
+  ["AgroSense","Approved","Jul 20, 2026"],["PaySilk","Under Review","Jul 15, 2026"],["EcoYurt","Approved","Jun 30, 2026"]
+].map(r=>`<tr><td>${r[0]}</td><td><span class="tag">${r[1]}</span></td><td>${r[2]}</td></tr>`).join('');
+
+document.getElementById('adminApprovalsTbl').innerHTML = [
+  ["TilMate","Nodira Yusupova","EdTech"],["CargoRoute","Aibek Seitkali","Logistics"],["MedLink Asia","Elvin Rahimov","HealthTech"],["Nomad Energy","Zarina Halikova","CleanTech"]
+].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="tag">${r[2]}</span></td>
+  <td><button class="pill-btn pill-approve">Approve</button> <button class="pill-btn pill-reject">Reject</button></td></tr>`).join('');
+
+/* ========================= SCROLL / NAV EFFECTS ========================= */
+window.addEventListener('scroll', ()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY>30);
+});
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* init */
+setLang('uz');
+goPage('home');
+</script>
+</body>
+</html>
